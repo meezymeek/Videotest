@@ -1,5 +1,9 @@
 # Steam Deck battery backpack (LCD) — v0.1
 
+> **Current direction: the modular case in [`case/`](case/README.md).** It's a
+> printed PETG + TPU case with an M3 insert grid, a slide-out battery cradle
+> and a hub bracket. The bolt-on sled below is kept as plan B.
+
 A sled that bolts onto the back of a Steam Deck LCD. It carries a hot-swappable
 INIU B64 power bank (140 W, 27,000 mAh) plus a stripped USB-C hub with an M.2
 NVMe slot, and an optional fan. One USB-C link goes to the Deck. A matching

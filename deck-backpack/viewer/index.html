@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck modular case</title>
+<meta name="claude:search" content="Interactive 3D viewer for a 3D-printed modular Steam Deck case with a slide-out power bank cradle and a USB hub bracket. Orbit the model, switch parts on and off, explode the stack apart and compare webbing loops with anchor-link strap lugs. Looks like a CAD viewer on a steel-grey stage with orange PETG and charcoal TPU parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#111417,#eef1f3);--mute:light-dark(#4a535b,#a3adb5);--line:light-dark(#b9c2c9,#2e343a);--accent:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{padding:14px max(16px,3vw) 10px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(26px,3.4vw,40px)/1.05 "Inter Tight",Inter,sans-serif;margin:0}
+header p{margin:0;color:var(--mute);font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0}
+#stage{position:relative;min-height:340px}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#status{position:absolute;inset:auto 16px 16px 16px;font-size:14px;color:var(--mute)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+h2{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.parts label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
+.parts input{width:20px;height:20px;accent-color:var(--accent)}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid #0003}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+button{font:500 14px Inter,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent);height:32px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums}
+small{color:var(--mute);font-size:13px;line-height:1.4}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line)}body{height:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Deck modular case</h1>
+  <p>PETG body with a TPU bumper, M3 insert grid, slide-out battery cradle and hub bracket. Steam Deck LCD geometry from Valve's CAD.</p>
+</header>
+<main>
+  <div id="stage"><div id="status">Loading models…</div></div>
+  <aside>
+    <section>
+      <h2>Strap lugs</h2>
+      <div class="seg">
+        <button id="s-webbing" aria-pressed="true">Webbing loops</button>
+        <button id="s-anchor" aria-pressed="false">Anchor links</button>
+      </div>
+    </section>
+    <section>
+      <h2>Explode</h2>
+      <input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Explode the stack">
+    </section>
+    <section>
+      <h2>View</h2>
+      <div class="views">
+        <button id="v-back">Back</button><button id="v-side">Side</button><button id="v-top">Top</button><button id="v-front">Front</button>
+      </div>
+    </section>
+    <section class="parts">
+      <h2>Parts</h2>
+      <div id="parts"></div>
+    </section>
+    <section>
+      <h2>Stack-up</h2>
+      <dl>
+        <dt>Deck alone</dt><dd>2.0 in thick</dd>
+        <dt>In the case</dt><dd>about 2.1 in</dd>
+        <dt>With battery</dt><dd>about 3.2 in</dd>
+        <dt>Insert grid</dt><dd>26 × M3, 25 mm pitch</dd>
+        <dt>Standoffs</dt><dd>M3 × 15 mm, 5 used</dd>
+      </dl>
+    </section>
+    <small>Battery, hub and standoffs are placeholder blocks at listed sizes until measured. CC BY-NC-SA 4.0, derived from Valve's Steam Deck CAD; not affiliated with Valve.</small>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const parts = [
+  {id:'deck',   name:'Steam Deck (reference)', file:'deck.json',              color:'#3a3f45', opacity:0.55, on:true,  layer:0},
+  {id:'petg',   name:'Case body, PETG',        file:'case_petg_webbing.json', alt:'case_petg_anchor.json', color:'#f07a1a', on:true, layer:1},
+  {id:'tpu',    name:'Bumper and lip, TPU',    file:'case_tpu.json',          color:'#24282c', on:true,  layer:1},
+  {id:'hubb',   name:'Hub bracket',            file:'hub_bracket.json',       color:'#e8251a', on:true,  layer:2},
+  {id:'hub',    name:'USB hub (placeholder)',  file:'hub_ghost.json',         color:'#8a949c', opacity:0.8, on:true, layer:2.4},
+  {id:'stand',  name:'M3 standoffs',           file:'standoffs.json',         color:'#c9a227', on:true,  layer:3},
+  {id:'cradle', name:'Battery cradle',         file:'cradle.json',            color:'#2f8f83', on:true,  layer:4},
+  {id:'bank',   name:'INIU power bank',        file:'bank_ghost.json',        color:'#2b59c3', opacity:0.75, on:true, layer:5},
+];
+const $ = id => document.getElementById(id);
+const stage = $('stage'), status = $('status');
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 5, 5000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 0.8); key.position.set(-300, 400, -500); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(400, -200, 400); scene.add(fill);
+
+// Deck coordinates: x right, y up (top edge), z toward the screen. The pack grows toward -z.
+const root = new THREE.Group(); scene.add(root);
+const target = new THREE.Vector3(0, 0, -25);
+function view(name){
+  const d = 620 * Math.max(1, 1.1 / camera.aspect), p = {back:[-0.55,0.35,-1], side:[1,0.25,-0.15], top:[0,1,-0.25], front:[-0.35,0.3,1]}[name];
+  const v = new THREE.Vector3(...p).normalize().multiplyScalar(d);
+  camera.position.copy(target).add(v); controls.target.copy(target); controls.update();
+}
+view('back');
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage); resize(); view('back');
+
+const meshes = {};
+let loaded = 0, bytes = 0;
+// models are JSON: base64 float32 vertex positions (v) and uint32 triangle indices (f)
+function b64(s, T){ const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); }
+function load(file, onDone){
+  const req = new XMLHttpRequest();
+  req.open('GET', 'models/' + file); req.responseType = 'json';
+  req.onprogress = e => { bytes += e.loaded - (req._last || 0); req._last = e.loaded; status.textContent = `Loading models… ${(bytes/1048576).toFixed(1)} MB`; };
+  req.onload = () => {
+    const d = req.response, g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(b64(d.v, Float32Array), 3));
+    g.setIndex(new THREE.BufferAttribute(b64(d.f, Uint32Array), 1));
+    onDone(g.index.count < 15000 ? g.toNonIndexed() : g);   // flat shading for the boxy parts
+    if (loaded === parts.length) status.textContent = 'Drag to orbit, pinch or scroll to zoom.';
+  };
+  req.onerror = () => { status.textContent = 'Could not load ' + file; };
+  req.send();
+}
+function material(p){
+  return new THREE.MeshStandardMaterial({color:p.color, roughness:0.62, metalness:0.05,
+    transparent:!!p.opacity, opacity:p.opacity || 1, depthWrite:!p.opacity, side:THREE.DoubleSide});
+}
+parts.forEach(p => {
+  load(p.file, geo => {
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, material(p)); m.visible = p.on; m.renderOrder = p.opacity ? 2 : 1;
+    root.add(m); meshes[p.id] = m;
+    if (++loaded === parts.length) status.textContent = 'Drag to orbit, pinch or scroll to zoom.';
+  });
+});
+let anchorGeo = null;
+function setStrap(kind){
+  $('s-webbing').setAttribute('aria-pressed', kind === 'webbing');
+  $('s-anchor').setAttribute('aria-pressed', kind === 'anchor');
+  const m = meshes.petg; if (!m) return;
+  if (kind === 'anchor') {
+    if (!anchorGeo) { load(parts[1].alt, g => { g.computeVertexNormals(); anchorGeo = g; m.userData.web = m.userData.web || m.geometry; m.geometry = g; }); }
+    else { m.userData.web = m.userData.web || m.geometry; m.geometry = anchorGeo; }
+  } else if (m.userData.web) m.geometry = m.userData.web;
+}
+$('s-webbing').onclick = () => setStrap('webbing');
+$('s-anchor').onclick = () => setStrap('anchor');
+['back','side','top','front'].forEach(v => $('v-' + v).onclick = () => view(v));
+
+$('parts').innerHTML = parts.map(p =>
+  `<label><input type="checkbox" id="p-${p.id}" ${p.on ? 'checked' : ''}><span class="sw" style="background:${p.color}"></span>${p.name}</label>`).join('');
+parts.forEach(p => $('p-' + p.id).onchange = e => { if (meshes[p.id]) meshes[p.id].visible = e.target.checked; });
+
+$('explode').oninput = e => {
+  const k = +e.target.value;
+  parts.forEach(p => { const m = meshes[p.id]; if (m) m.position.z = -p.layer * 45 * k; });
+};
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+controls.enableDamping = !still;
+(function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+}
+</script>
+</body>
+</html>
