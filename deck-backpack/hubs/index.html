@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck hub comparison</title>
+<meta name="claude:search" content="Comparison of four USB-C hubs with M.2 SSD slots for a Steam Deck battery case: Acasis CM073, ORICO AP80F, ORICO OM28P and Sabrent HB-6PNV. Bar charts compare thickness and length against the space in the case, the resulting pack thickness and price, followed by a port and feature table and a recommendation. Looks like a spec sheet on a steel-grey panel with blue bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#111417,#eef1f3);--mute:light-dark(#4a535b,#a3adb5);--line:light-dark(#c3cbd1,#30363c);--bar:light-dark(#257de0,#338ced);--good:#0aac23;--bad:#dc3c3d;--accent:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,46px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 12px}
+h2{font:600 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{font-size:17px}
+.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:12px;padding:18px 18px 14px}
+.card .sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+.chart{position:relative;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:start}
+.row b{font-weight:500;font-size:14px;line-height:1.25}
+.track{position:relative;height:18px}
+.fill{position:absolute;left:0;top:0;height:18px;background:var(--bar);border-radius:0 4px 4px 0}
+.val{font-size:14px;font-variant-numeric:tabular-nums;margin-top:2px}
+.limit{position:absolute;top:-6px;bottom:22px;border-left:2px dashed var(--mute);pointer-events:none}
+.limitlab{position:absolute;bottom:-24px;font-size:13px;color:var(--mute);white-space:nowrap;transform:translateX(-50%)}
+.chart.haslimit{padding-bottom:34px}
+.st{font-size:13px;font-weight:600;white-space:nowrap}
+.st.ok{color:light-dark(#087a1a,#2fcb47)}.st.no{color:light-dark(#b52a2b,#f0686a)}
+.row:hover .fill,.row:focus .fill{filter:brightness(1.12)}
+.row:focus{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .1s}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:18px}
+.v{background:var(--panel);border-radius:12px;padding:14px 16px;border-top:5px solid var(--line)}
+.v.pick{border-top-color:var(--bar)}
+.v h3{font:600 17px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+.v .tag{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.v.pick .tag{color:var(--bar)}
+.v p{font-size:15px;margin:0}
+.scroll{overflow-x:auto;background:var(--panel);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td:first-child{color:var(--mute);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.yes{color:light-dark(#087a1a,#2fcb47);font-weight:600}.noo{color:light-dark(#b52a2b,#f0686a);font-weight:600}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0;max-width:75ch}
+a{color:var(--bar)}
+small{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media(max-width:560px){.row{grid-template-columns:86px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band">
+  <div class="wrap">
+    <h1>The Acasis CM073 is the best hub here, if you accept a slightly thicker pack</h1>
+    <p class="lede">The Acasis CM073 has the most ports and fits under the battery cradle lengthwise. At 0.75 in thick it needs longer standoffs, which makes the whole pack about 0.28 in thicker (3.2 → 3.5 in). The ORICO AP80F is the only one that nearly fits as the case is now, but it's mostly an SSD enclosure: no USB-A ports, no HDMI.</p>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid">
+    <div class="card">
+      <h2>Thickness: only one is close to the space</h2>
+      <div class="sub">The space under the battery cradle is 0.51 in deep with today's 15 mm standoffs.</div>
+      <div class="chart haslimit" id="c-thick"></div>
+    </div>
+    <div class="card">
+      <h2>Length: two fit, two hit the fan intake</h2>
+      <div class="sub">Up to 4.53 in fits without covering the Deck's intake. Longer hubs need the cradle's standoffs moved.</div>
+      <div class="chart haslimit" id="c-len"></div>
+    </div>
+    <div class="card">
+      <h2>Total thickness with the battery</h2>
+      <div class="sub">Deck + case + hub + cradle + bank, using the standoffs each hub needs. The Deck alone is 2.0 in.</div>
+      <div class="chart" id="c-total"></div>
+    </div>
+    <div class="card">
+      <h2>Price</h2>
+      <div class="sub">Prices from the listings checked this month; ORICO OM28P from a deal post in April 2026, so check it.</div>
+      <div class="chart" id="c-price"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:12px">Specs side by side</h2>
+    <div class="scroll"><table id="specs"></table></div>
+    <p style="margin-top:14px"><small>"Not stated" means the maker's listing doesn't say; I didn't fill it from guesses. Weights for the ORICO OM28P differ between listings (about 110–200 g).</small></p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid">
+    <div class="card">
+      <h2>Test before you strip or mount one</h2>
+      <ul>
+        <li><b>Pull the power, keep the SSD.</b> Copy a large file to the hub's SSD, then unplug the hub's power-in cable. None of the four listings say whether the SSD stays connected. That's exactly what happens when you swap batteries, so the hub that keeps it connected wins.</li>
+        <li><b>Measure the real hub</b> with calipers, including any bumps or feet, and send me where the host cable and the PD port come out. The bracket gets fitted to that.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>What each choice changes in the case</h2>
+      <ul>
+        <li><b>Acasis CM073:</b> standoffs go from 15 to 22 mm, and the bracket is resized to 4.4 × 2.2 in. Nothing else moves.</li>
+        <li><b>ORICO AP80F:</b> standoffs 15 → 17 mm. The hub is too wide to sit lengthwise between the standoffs, so it gets turned 90°, and the fit is tight.</li>
+        <li><b>ORICO OM28P, Sabrent HB-6PNV:</b> too long for the space next to the intake. The hub moves to the top half of the back and the cradle's standoffs move to other grid points, with 24 mm standoffs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div id="tip" role="status"></div>
+
+<script>
+{
+// Sizes in mm from maker/retailer listings; shown in inches. Bay limits come from the case model.
+const IN = 25.4;
+const hubs = [
+  {n:'Acasis CM073',   L:113,  W:56,   T:19,   g:'145 g',          price:69,    priceNote:'$69 (Newegg)',
+   link:'10 Gbps', ssd:'NVMe + SATA', sizes:'2230, 2242, 2260, 2280', ports:'USB-C 10 Gbps, USB-A 10 Gbps, USB-A 5 Gbps, HDMI 4K60, Gigabit Ethernet, SD + microSD, 3.5 mm audio',
+   pd:'100 W', cable:'Not stated', usbA:2, pick:true},
+  {n:'ORICO AP80F',    L:101,  W:69,   T:13.5, g:'Not stated',     price:45.99, priceNote:'$45.99 (ORICO store)',
+   link:'10 Gbps', ssd:'NVMe only', sizes:'2230, 2242, 2260, 2280', ports:'USB-C (USB 2.0 data + audio), SD + microSD',
+   pd:'100 W', cable:'USB-C, 13 cm', usbA:0},
+  {n:'ORICO OM28P',    L:129.3,W:54.3, T:20.8, g:'110–200 g',      price:40,    priceNote:'about $40 (deal, Apr 2026)',
+   link:'10 Gbps', ssd:'NVMe + SATA', sizes:'Not stated', ports:'3 USB ports (10 Gbps per listing title), HDMI 4K60, SD + microSD',
+   pd:'100 W in, 85 W to host', cable:'Built in, 15 cm', usbA:'Not stated'},
+  {n:'Sabrent HB-6PNV',L:140,  W:56,   T:20.3, g:'136 g',          price:59.99, priceNote:'$59.99 (Sabrent)',
+   link:'10 Gbps host, SSD slot 5 Gbps', ssd:'NVMe + SATA', sizes:'2242, 2260, 2280 (no 2230)', ports:'USB-A 5 Gbps ×2, USB-A 2.0, HDMI 4K60, Gigabit Ethernet',
+   pd:'90 W', cable:'Built in, length not stated', usbA:3},
+];
+const BAY_T = 13, BAY_L = 115, STANDOFF = 15, PACK = 82.1;   // mm
+hubs.forEach(h => {
+  h.standoff = Math.ceil(h.T + 3);                   // hub + 2 mm bracket plate + 1 mm clearance
+  h.total = PACK + Math.max(0, h.standoff - STANDOFF);
+});
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inch = mm => (mm / IN).toFixed(2) + ' in';
+
+function bars(el, rows, max, opts = {}){
+  const lim = opts.limit != null ? `<div class="limit" data-frac="${opts.limit / max}"><span class="limitlab">${esc(opts.limitLabel)}</span></div>` : '';
+  el.innerHTML = rows.map((r, i) => `
+    <div class="row" tabindex="0" data-tip="${esc(r.tip)}">
+      <b>${esc(r.name)}</b>
+      <div>
+        <div class="track"><div class="fill" style="width:${(r.v / max * 100).toFixed(1)}%"></div></div>
+        <div class="val">${esc(r.label)}${r.st ? ` · <span class="st ${r.st[0]}">${esc(r.st[1])}</span>` : ''}</div>
+      </div>
+    </div>`).join('') + lim;
+}
+const maxT = 26, maxL = 175;
+bars($('c-thick'), hubs.map(h => ({name:h.n, v:h.T, label:inch(h.T),
+  st: h.T <= BAY_T ? ['ok','✓ fits'] : h.T <= BAY_T + 1 ? ['ok','≈ fits with 17 mm standoffs'] : ['no','✕ needs ' + h.standoff + ' mm standoffs'],
+  tip:`${h.n}: ${inch(h.T)} thick (${h.T} mm). Needs ${h.standoff} mm standoffs; today's are 15 mm.`})),
+  maxT, {limit:BAY_T, limitLabel:'space today: ' + inch(BAY_T)});
+bars($('c-len'), hubs.map(h => ({name:h.n, v:h.L, label:inch(h.L),
+  st: h.L <= BAY_L ? ['ok','✓ fits'] : ['no','✕ hits the intake'],
+  tip:`${h.n}: ${inch(h.L)} long × ${inch(h.W)} wide.`})),
+  maxL, {limit:BAY_L, limitLabel:'limit: ' + inch(BAY_L)});
+bars($('c-total'), hubs.slice().sort((a,b) => a.total - b.total).map(h => ({name:h.n, v:h.total, label:inch(h.total),
+  tip:`${h.n}: about ${inch(h.total)} total, ${inch(h.total - PACK)} more than the current model.`})), 100);
+bars($('c-price'), hubs.slice().sort((a,b) => a.price - b.price).map(h => ({name:h.n, v:h.price, label:'$' + Math.round(h.price),
+  tip:`${h.n}: ${h.priceNote}`})), 90);
+
+// the limit line is positioned over the track column, which starts after the name column
+function placeLimits(){
+  document.querySelectorAll('.chart').forEach(c => {
+    const lim = c.querySelector('.limit'); if (!lim) return;
+    const track = c.querySelector('.track'); const r0 = c.getBoundingClientRect(), r1 = track.getBoundingClientRect();
+    const frac = +lim.dataset.frac;
+    lim.style.left = (r1.left - r0.left + r1.width * frac) + 'px';
+  });
+}
+const ro = new ResizeObserver(placeLimits); ro.observe(document.body); placeLimits();
+
+$('verdict').innerHTML = [
+  {cls:'v pick', tag:'Recommended', h:'Acasis CM073', p:'The most ports, the SSD on a 10 Gbps link, every M.2 size, 100 W pass-through. Costs about 0.28 in more pack thickness.'},
+  {cls:'v', tag:'If you only need storage', h:'ORICO AP80F', p:'The thinnest, so the pack barely grows. Only an SD reader and one slow USB-C port: no USB-A for a controller or keyboard.'},
+  {cls:'v', tag:'Skip', h:'ORICO OM28P, Sabrent HB-6PNV', p:'Too long for the space beside the intake and the thickest of the four. The Sabrent also runs its SSD at only 5 Gbps and won\'t take 2230 drives.'},
+].map(v => `<div class="${v.cls}"><div class="tag">${esc(v.tag)}</div><h3>${esc(v.h)}</h3><p>${esc(v.p)}</p></div>`).join('');
+
+const rowsSpec = [
+  ['Size', h => `${inch(h.L)} × ${inch(h.W)} × ${inch(h.T)}`],
+  ['Weight', h => h.g],
+  ['Standoffs needed', h => h.standoff + ' mm (today 15 mm)'],
+  ['SSD types', h => h.ssd],
+  ['M.2 sizes', h => h.sizes],
+  ['Link to the Deck', h => h.link],
+  ['USB-A ports', h => h.usbA],
+  ['Other ports', h => h.ports],
+  ['Power pass-through', h => h.pd],
+  ['Host cable', h => h.cable],
+  ['Price', h => h.priceNote],
+];
+$('specs').innerHTML = `<thead><tr><th></th>${hubs.map(h => `<th>${esc(h.n)}</th>`).join('')}</tr></thead><tbody>` +
+  rowsSpec.map(([k, f]) => `<tr><td>${esc(k)}</td>${hubs.map(h => `<td>${esc(f(h))}</td>`).join('')}</tr>`).join('') + '</tbody>';
+
+const tip = $('tip');
+function show(e){ const r = e.target.closest('.row'); if (!r) return hide();
+  tip.textContent = r.dataset.tip; tip.style.opacity = 1;
+  const b = r.getBoundingClientRect(), x = e.clientX ?? b.left + 120, y = e.clientY ?? b.top;
+  tip.style.left = Math.min(x + 12, innerWidth - 270) + 'px'; tip.style.top = (y + 14) + 'px'; }
+function hide(){ tip.style.opacity = 0; }
+document.addEventListener('pointermove', show); document.addEventListener('focusin', show); document.addEventListener('focusout', hide);
+addEventListener('claude:export', e => e.detail.setRows('#specs', hubs.map(h => Object.fromEntries([['Hub', h.n], ...rowsSpec.map(([k, f]) => [k, String(f(h))])]))));
+}
+</script>
+</body>
+</html>
